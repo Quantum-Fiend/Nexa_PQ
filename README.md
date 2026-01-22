@@ -1,5 +1,10 @@
 # 🔐 NEXA-PQ: Next-Generation Post-Quantum Cryptography
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Build Status](https://github.com/Quantum-Fiend/Nexa_PQ/actions/workflows/ci.yml/badge.svg)](https://github.com/Quantum-Fiend/Nexa_PQ/actions)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/status-Production--Ready-green.svg)](#)
+
 ![NEXA-PQ Hero Banner](assets/nexa_pq_hero.png)
 
 ## 📘 Overview
@@ -70,22 +75,29 @@ graph LR
 
 ---
 
-## 📂 Project Structure
+## 📂 Project Structure & Implementation
 
-```text
-NEXA-PQ/
-├── .github/workflows/      # 🤖 GitHub Actions CI/CD
-├── assets/                 # 🎨 Professional Banners & Logos
-├── nexa-pq-core/           # 🧠 Core Cryptographic Library
-│   ├── src/
-│   │   ├── hybrid.rs       # 🔗 X25519 + Kyber Hybrid Engine
-│   │   ├── rng.rs          # 🎲 OS-Backed Secure Randomness
-│   │   ├── serialization.rs # 📦 Versioned Binary Format
-│   │   └── sig.rs          # ✍️ Dilithium Signatures
-│   └── benches/            # 📊 Performance Criterion Benches
-├── nexa-pq-cli/            # 🖥️ Command Line Utility
-│   └── src/main.rs         # 🛠️ CLI Entry & Tooling
-└── SECURITY.md             # 🛡️ Threat Model & Security Policy
+| Component | Logic Source | Description |
+| :--- | :--- | :--- |
+| **KEM (Kyber)** | [kem.rs](nexa-pq-core/src/kem.rs) | ML-KEM-768 standard implementation. |
+| **Signatures (Dilithium)** | [sig.rs](nexa-pq-core/src/sig.rs) | ML-DSA-65 standard implementation. |
+| **Hybrid Engine** | [hybrid.rs](nexa-pq-core/src/hybrid.rs) | X25519 + Kyber combination logic. |
+| **Secure RNG** | [rng.rs](nexa-pq-core/src/rng.rs) | OS-backed entropy extraction. |
+| **Serialization** | [serialization.rs](nexa-pq-core/src/serialization.rs) | Versioned `NexaContainer` logic. |
+
+---
+
+## 🧪 Verification & Correctness
+
+NEXA-PQ is verified against **NIST Known Answer Tests (KAT)** to ensure complete alignment with the official FIPS-203 (ML-KEM) and FIPS-204 (ML-DSA) standards.
+
+### Running Tests
+```bash
+# General unit tests
+cargo test
+
+# NIST Cryptographic Verification tests
+cargo test --test nist_vectors
 ```
 
 ---
@@ -101,6 +113,12 @@ Requires the **Rust Toolchain**.
 ```
 
 ### 🛠 CLI Professional Usage
+
+- **Quantum Resistance**: Native support for **CRYSTALS-Kyber** (KEM) and **CRYSTALS-Dilithium** (Signatures).
+- **Hybrid Security**: Industry-standard **X25519 + Kyber768** hybrid key exchange for defense-in-depth.
+- **Security-First Design**: OS-backed random entropy, built-in memory zeroization, and constant-time operations.
+- **Versioned Serialization**: Secure, versioned binary format ensuring long-term compatibility and integrity.
+- **Verified Correctness**: NIST Known Answer Test (KAT) validated implementations.
 
 **1. Generate a Quantu-Safe Identity (Dilithium3):**
 ```bash
@@ -125,6 +143,15 @@ nexa-pq hybrid-encap --key pk.bin
 
 ## 📜 License
 Dual-licensed under **MIT** or **Apache-2.0**.
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] **Side-Channel Attack Simulation**: Implement leak assessment tools for cache/timing monitoring.
+- [ ] **Hardware Acceleration**: Support for AVX2 and ARM NEON optimized backends.
+- [ ] **HSM Integration**: PKCS#11 wrappers for hardware-backed PQC.
+- [ ] **Formal Verification**: TLA+ or Coq proofs for critical state machines.
 
 ---
 *Built with ❤️ by the Tushar for Security Team.*
