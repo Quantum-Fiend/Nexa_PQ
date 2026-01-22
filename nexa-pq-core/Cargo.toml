@@ -1,0 +1,26 @@
+[package]
+name = "nexa-pq-core"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+description.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+pqc_kyber = { workspace = true }
+pqc_dilithium = { workspace = true }
+zeroize = { workspace = true }
+serde = { workspace = true }
+bincode = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+base64 = { workspace = true }
+x25519-dalek = { workspace = true }
+rand = { workspace = true }
+rand_core = { workspace = true }
+
+[[bench]]
+name = "crypto_bench"
+harness = false
